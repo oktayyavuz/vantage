@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Vantage
+GenericName=Live Wallpapers
+GenericName[tr]=Canlı Duvar Kâğıtları
+Comment=Find, collect and play GIFs and videos as your wallpaper
+Comment[tr]=GIF ve videoları bul, topla, masaüstünde oynat
+Exec=vantage %U
+TryExec=vantage
+Icon=io.github.oktayyavuz.vantage
+Terminal=false
+StartupNotify=true
+StartupWMClass=io.github.oktayyavuz.vantage
+Categories=Utility;DesktopSettings;Qt;KDE;
+Keywords=wallpaper;live;gif;video;background;duvar kâğıdı;canlı;arka plan;
+Keywords[tr]=duvar kâğıdı;canlı;arka plan;gif;video;wallpaper;
+InitialPreference=0
+MimeType=x-scheme-handler/vantage;image/gif;image/apng;image/webp;video/mp4;video/webm;video/x-matroska;video/quicktime;
