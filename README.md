@@ -1,83 +1,85 @@
 # Vantage
 
-KDE Plasma 6 için canlı duvar kâğıdı programı. İnternetteki videoları ve GIF'leri arar, indirir, kitaplığında tutar ve masaüstünde oynatır. Kendi dosyaların da olur: GIF, MP4, WebM, MKV, MOV, hareketli WebP/APNG ve resim.
+[Türkçe](README.tr.md)
 
-![Kitaplık](ekran/kitaplik.png)
+A live wallpaper app for KDE Plasma 6. It searches videos and GIFs online, downloads them, keeps them in a library and plays them on your desktop. Your own files work too: GIF, MP4, WebM, MKV, MOV, animated WebP/APNG and still images.
 
-Görüntü deneme oturumundan; videolar yerel örneklerdir.
+![Library](ekran/kitaplik.png)
 
-## Kurulum
+The screenshot is from a test session; the videos are local samples. The interface is in Turkish.
 
-Güncel Arch ya da CachyOS'ta derlenmiş paketle:
+## Installation
+
+With the prebuilt package, on an up-to-date Arch or CachyOS:
 
 ```sh
 curl -L https://github.com/oktayyavuz/vantage/releases/latest/download/vantage-x86_64.tar.gz | tar xz
 ./vantage/kur.sh
 ```
 
-Kaynaktan:
+From source:
 
 ```sh
 ./kur.sh
 ```
 
-Qt 6 ve `qt6-multimedia` ister, kaynaktan derlerken Rust da; eksik olanı söyler. `ffmpeg` varsa GIF'ler videoya çevrilir, işlemciyi çok daha az kullanır. Eski 1.x sürümünün üstüne kurulur: kendi videonu oynatıyorsan sürer, çizili sahneler artık olmadığı için onların yerine önceki duvar kâğıdın gelir.
+It needs Qt 6 and `qt6-multimedia`, plus Rust when building from source, and tells you what is missing. With `ffmpeg` installed, GIFs are converted to video, which uses far less CPU. It installs over the old 1.x version: if you were playing your own video, it keeps playing. The drawn scenes no longer exist, so your previous wallpaper comes back in their place.
 
-Kaldırmak için `./kaldir.sh`. Önceki duvar kâğıdına döner; kitaplığını silmeden önce sorar.
+To uninstall, run `./kaldir.sh`. It restores your previous wallpaper and asks before deleting your library.
 
-## Kullanım
+## Usage
 
-- **Bul:** ara ya da bir konu seç, üzerine gelince oynar. *İndir ve duvar kâğıdı yap* gerisini halleder.
-- **Ekle:** dosyayı, klasörü ya da tarayıcıdaki videoyu pencereye sürükle; bağlantıyı <kbd>Ctrl</kbd>+<kbd>V</kbd> ile yapıştır. İndirilenler klasörüne düşen videoyu da eklemeyi önerir.
-- **Uygula:** çift tıkla. Her ekrana ve kilit ekranına ayrı seçilir.
-- **Ayarla:** doldur, sığdır, ortala; konum, hız, ses, karartma, sonu başa yumuşak bağlama.
-- **Listele:** seçtiklerin belli aralıkla, her gün ya da her açılışta değişir; istersen karışık.
+- **Find (*Bul*):** search or pick a topic, hover to preview. *İndir ve duvar kâğıdı yap* (download and set as wallpaper) does the rest.
+- **Add:** drag a file, a folder or a video from the browser onto the window, or paste a link with <kbd>Ctrl</kbd>+<kbd>V</kbd>. Videos that land in your Downloads folder are offered too.
+- **Apply:** double-click. Each screen and the lock screen can have its own wallpaper.
+- **Adjust:** fill, fit or centre; position, speed, sound, dimming, and a soft blend from the end back to the start.
+- **Playlists:** your selection changes at an interval, daily or at every login, shuffled if you like.
 
-Masaüstüne sağ tıklayınca *Sonraki duvar kâğıdı* ve *Duvar kâğıdını durdur* çıkar. Pencere ekranı kaplayınca, pilde ve ekran kilitliyken masaüstü kendiliğinden durur.
+Right-clicking the desktop offers *Sonraki duvar kâğıdı* (next wallpaper) and *Duvar kâğıdını durdur* (pause wallpaper). Playback pauses by itself when a window covers the screen, on battery and while the screen is locked.
 
-## Kaynaklar
+## Sources
 
-| Kaynak | Ne var | Anahtar |
+| Source | What it has | Key |
 |---|---|---|
-| MotionBGS | canlı: anime, oyun, araba, Marvel, film | gerekmez |
-| Wallhaven | resim | gerekmez |
-| Pixabay | video | ücretsiz, [buradan](https://pixabay.com/api/docs/) |
-| Coverr | video | ücretsiz, e-postayla: team@coverr.co |
+| MotionBGS | live: anime, games, cars, Marvel, films | not needed |
+| Wallhaven | images | not needed |
+| Pixabay | video | free, [from here](https://pixabay.com/api/docs/) |
+| Coverr | video | free, by email: team@coverr.co |
 
-Anahtar *Ayarlar*'a yapıştırılır, yalnız bu bilgisayarda durur (`~/.config/vantage/anahtarlar.json`, 600 izinli). Kaynak, yapan ve lisans her kayıtta saklanır.
+Paste the key into *Ayarlar* (settings). It stays on this computer (`~/.config/vantage/anahtarlar.json`, mode 600). Source, author and license are stored with every item.
 
-MotionBGS'in API'si yok; Vantage onun herkese açık liste sayfalarını okur, site değişirse arama güncelleme ister. İçeriklerin hakkı sahiplerindedir, kişisel kullanım içindir. MoeWalls, DesktopHut, Pexels ve GIPHY dışarıdan aramaya izin vermediği ya da kısıtladığı için *Bul* sayfasının altındaki düğmelerle tarayıcıda açılır; indirdiğini Vantage kendisi eklemeyi önerir.
+MotionBGS has no API. Vantage reads its public listing pages, so search will need an update if the site changes. The content belongs to its owners and is for personal use. MoeWalls, DesktopHut, Pexels and GIPHY do not allow or restrict searching from outside, so the buttons at the bottom of the *Bul* page open them in your browser; Vantage then offers to add what you download.
 
-## Ne kadar yer?
+## Resource use
 
-i5-12450HX, 1920×1080 ekran, Intel UHD; plasmashell'in tamamı. İşlemci, tek çekirdeğin yüzdesidir.
+i5-12450HX, 1920×1080 screen, Intel UHD; figures are for the whole of plasmashell. CPU is a percentage of a single core.
 
-| Video | Qt'nin seçtiği çözücü (NVIDIA) | VA-API (Intel) |
+| Video | Decoder Qt picks (NVIDIA) | VA-API (Intel) |
 |---|---|---|
-| 1080p, 60 kare | %23 | %7 |
-| 4K, 30 kare | %11 | %5 |
-| Durmuşken | %1'in altı | %1'in altı |
+| 1080p, 60 fps | 23% | 7% |
+| 4K, 30 fps | 11% | 5% |
+| Paused | under 1% | under 1% |
 
-1080p video plasmashell'e yaklaşık 300 MB ekler. On altı dakikada (tek video döngüsü, sonra dakikada bir değişen liste) bellek artmadı.
+A 1080p video adds about 300 MB to plasmashell. Memory did not grow over sixteen minutes (a single looping video, then a playlist changing every minute).
 
-NVIDIA'lı dizüstünde görüntüyü Intel çiziyorsa VA-API daha hafiftir. Seçmek için `~/.config/plasma-workspace/env/vaapi.sh` dosyasına şunu yazıp oturumu yeniden aç (bütün Qt programlarını etkiler):
+On an NVIDIA laptop where Intel draws the desktop, VA-API is lighter. To choose it, put this in `~/.config/plasma-workspace/env/vaapi.sh` and log in again (it affects all Qt programs):
 
 ```sh
 export QT_FFMPEG_DECODING_HW_DEVICE_TYPES=vaapi
 ```
 
-## Bilinen sınırlar
+## Known limits
 
-- Wallhaven'daki resimlerin hakkı sahibindedir; site lisans bilgisi vermez.
-- Bir web sayfasının içindeki video ayıklanmaz; videonun kendi adresi ya da dosyası gerekir.
+- Images on Wallhaven belong to their owners; the site gives no license information.
+- Videos embedded in a web page are not extracted. You need the video's own address or file.
 
-## Geliştirme
+## Development
 
 ```sh
 cargo test -p vantage-cekirdek
 node --test test/*.test.mjs
 ```
 
-`arayuz/` pencere (QML), `cekirdek/` kitaplık, indirme ve kaynaklar (Rust), `paket/` Plasma oynatıcısı.
+`arayuz/` window (QML), `cekirdek/` library, downloads and sources (Rust), `paket/` Plasma player.
 
-Lisans: GPL-3.0-or-later
+License: GPL-3.0-or-later
