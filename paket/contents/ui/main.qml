@@ -4,6 +4,7 @@ import org.kde.plasma.plasmoid
 import "ogeler"
 import "mantik/is.mjs" as Is
 import "mantik/sira.mjs" as Sira
+import "mantik/yerlesim.mjs" as Yerlesim
 
 // Oynatıcı. Ne oynayacağını Vantage uygulaması "Oynat" ayarına yazar; burası yalnız oynatır ve gerektiğinde durur.
 WallpaperItem {
@@ -15,6 +16,7 @@ WallpaperItem {
     // Açılmayan dosya atlanır; hiçbiri açılmazsa yedek resim görünür.
     property var bozuk: ({})
     property bool elle: false
+    readonly property bool bos: !is || is.ogeler.every(o => bozuk[o.yol])
     property Item ust: y1
     property Item alt: y2
 
@@ -96,11 +98,23 @@ WallpaperItem {
     // Hiçbir şey seçili değilken (ya da dosya silinmişse) Plasma'nın kendi resmi.
     Image {
         anchors.fill: parent
-        visible: kok.ust.oge === null
+        visible: kok.bos && kok.ust.oge === null
         source: visible ? "file:///usr/share/wallpapers/Next/contents/images/" + (width > height * 2.4 ? "7680x2160.png" : height > width ? "1440x2960.png" : "5120x2880.png") : ""
         sourceSize: Qt.size(Math.ceil(width * Screen.devicePixelRatio), 0)
         fillMode: Image.PreserveAspectCrop
         asynchronous: true
+    }
+
+    // Oturum açılırken video hazır olana dek kendi kapağı durur; küçük dosya olduğu için ilk karede yetişir.
+    Image {
+        id: kapak
+        readonly property var oge: kok.is?.ogeler[kok.sira] ?? null
+        readonly property var yer: oge ? Yerlesim.yer(parent.width, parent.height, oge.w || implicitWidth, oge.h || implicitHeight, oge, Screen.devicePixelRatio) : null
+        x: yer?.x ?? 0; y: yer?.y ?? 0; width: yer?.w ?? 0; height: yer?.h ?? 0
+        visible: !kok.bos && kok.ust.oge === null
+        source: visible ? Is.kapak(oge) : ""
+        fillMode: Image.Stretch; smooth: true
+        Rectangle { anchors.fill: parent; color: "black"; opacity: (kapak.oge?.karartma ?? 0) / 100; visible: opacity > 0 }
     }
 
     component Katman: Yuva {
@@ -116,8 +130,8 @@ WallpaperItem {
     NumberAnimation {
         id: gecis
         target: kok.alt; property: "opacity"; from: 0; to: 1
-        // İlk açılışta ve hareket kapalıyken beklemeden görünür.
-        duration: kok.ust.oge === null || durdurucu.neden === "hareket" || !durdurucu.gorunur ? 0 : 700
+        // Hareket kapalıyken beklemeden görünür; ilk açılışta kapağın üstüne kısa geçişle açılır.
+        duration: durdurucu.neden === "hareket" || !durdurucu.gorunur ? 0 : kok.ust.oge === null ? (kapak.status === Image.Ready ? 300 : 0) : 700
         easing.type: Easing.InOutQuad
         onFinished: { const e = kok.ust; kok.ust = kok.alt; kok.alt = e; e.ver(null); e.opacity = 0; kok.ust.opacity = 1; }
     }

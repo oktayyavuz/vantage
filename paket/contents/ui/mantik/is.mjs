@@ -12,6 +12,11 @@ export function adres(yol) {
   if (!yol || /^[a-z]+:\/\//i.test(yol)) return yol;
   return "file://" + yol.split("/").map(encodeURIComponent).join("/");
 }
+/** Kitaplıktaki dosyanın küçük kapağı (medya/<id>.mp4 → onizleme/<id>.jpg); kitaplıkta değilse boş. */
+export function kapak(o) {
+  const m = /^(.*)\/medya\/([^/]+)\.[^./]+$/.exec(o?.yol ?? "");
+  return m && o.id && m[2] === o.id ? adres(m[1] + "/onizleme/" + o.id + ".jpg") : "";
+}
 const sayi = (v, az, cok, yoksa) => typeof v === "number" && isFinite(v) ? Math.min(cok, Math.max(az, v)) : yoksa;
 
 export function tekOge(yol, ek) { return { s: 2, liste: "", degisim: "yok", dakika: 30, karisik: false, bas: 0, sessiz: false, ogeler: [Object.assign({}, VARSAYILAN, { yol, tur: tur(yol) }, ek)] }; }

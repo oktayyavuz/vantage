@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { neden, gorunur, ortuyor, PENCERE } from "../paket/contents/ui/mantik/duraklat.mjs";
 import { adim, gunNo, kalan, karisik, secili } from "../paket/contents/ui/mantik/sira.mjs";
-import { adres, coz, tur } from "../paket/contents/ui/mantik/is.mjs";
+import { adres, coz, kapak, tur } from "../paket/contents/ui/mantik/is.mjs";
 import { yer } from "../paket/contents/ui/mantik/yerlesim.mjs";
 
 const AYAR = { pencere: PENCERE.KAPLAYAN, pil: true, hareket: true };
@@ -66,6 +66,12 @@ test("yöneticinin yazdığı iş okunur, bozuk değerler düzelir", () => {
   assert.equal(coz(JSON.stringify({ sessiz: true, ogeler: [{ yol: "/a.mp4", ses: 50 }] })).ogeler[0].ses, 0);
   assert.equal(coz("{bozuk"), null);
   assert.equal(coz(""), null);
+});
+test("kapak yalnız kitaplıktaki dosya için bilinir", () => {
+  assert.equal(kapak({ id: "ab1", yol: "/ev/Müzik x/vantage/medya/ab1.mp4" }), "file:///ev/M%C3%BCzik%20x/vantage/onizleme/ab1.jpg");
+  assert.equal(kapak({ id: "", yol: "/ev/medya/ab1.mp4" }), "");
+  assert.equal(kapak({ id: "ab1", yol: "/ev/İndirilenler/video.mp4" }), "");
+  assert.equal(kapak(null), "");
 });
 test("adres ve tür", () => {
   assert.equal(adres("/a b/ş#1.mp4"), "file:///a%20b/%C5%9F%231.mp4");
